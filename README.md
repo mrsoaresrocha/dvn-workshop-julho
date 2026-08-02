@@ -1,84 +1,238 @@
-# DVN Workshop Julho
+# 🚀 AWS DevOps Platform with Terraform, EKS and GitOps
 
-Este repositório reúne um projeto de exemplo com uma aplicação full stack composta por um backend em ASP.NET Core e um frontend em Next.js, além de toda a infraestrutura e automação de deployment em Terraform, Kubernetes e GitOps.
+Provisionamento completo de uma plataforma DevOps na AWS utilizando Terraform, Kubernetes (EKS), Docker, GitHub Actions e ArgoCD seguindo boas práticas de Infrastructure as Code (IaC) e GitOps.
 
-## Visão geral
+---
 
-O objetivo deste workshop é demonstrar um fluxo completo de desenvolvimento e entrega, incluindo:
+## 📖 Sobre o projeto
 
-- aplicação web frontend e API backend;
-- containerização das aplicações;
-- deployment em Kubernetes;
-- provisionamento de infraestrutura com Terraform;
-- GitOps com ArgoCD;
-- documentação arquitetural via ADRs.
+Este projeto foi desenvolvido como laboratório prático para consolidar conhecimentos em Cloud Infrastructure, DevOps e Kubernetes.
 
-## Estrutura do repositório
+O objetivo foi construir uma plataforma automatizada capaz de:
 
-- [dvn-workshop-apps](dvn-workshop-apps) — aplicações backend e frontend
-- [dvn-workshop-kubernetes](dvn-workshop-kubernetes) — manifests Kubernetes
-- [dvn-workshop-terraform](dvn-workshop-terraform) — stacks Terraform para AWS
-- [docs](docs) — Arquiteture Decision Records (ADRs)
+- Provisionar infraestrutura AWS
+- Criar VPC e Subnets
+- Criar Cluster Kubernetes EKS
+- Publicar imagens Docker no ECR
+- Automatizar Deploys com GitHub Actions
+- Realizar Deploy Contínuo utilizando ArgoCD
+- Aplicar boas práticas de segurança
 
-## Componentes principais
+---
 
-### Backend
+## 🏗 Arquitetura
 
-Localizado em [dvn-workshop-apps/backend/YoutubeLiveApp](dvn-workshop-apps/backend/YoutubeLiveApp), o backend é uma API ASP.NET Core com endpoints básicos e health checks.
+(Imagem)
 
-### Frontend
+ou
 
-Localizado em [dvn-workshop-apps/frontend/youtube-live-app](dvn-workshop-apps/frontend/youtube-live-app), o frontend é uma aplicação Next.js com Tailwind CSS.
+(Mermaid)
 
-### Infraestrutura
+graph TD
 
-A infraestrutura é organizada em stacks Terraform em [dvn-workshop-terraform](dvn-workshop-terraform), cobrindo:
+GitHub --> GitHub Actions
 
-- backend remoto do Terraform;
-- rede VPC;
-- cluster EKS;
-- integração OIDC para GitHub Actions;
-- instalação e configuração do ArgoCD.
+GitHub Actions --> Terraform
 
-## Executando localmente
+Terraform --> AWS
 
-### Backend
+AWS --> EKS
 
-```bash
-cd dvn-workshop-apps/backend/YoutubeLiveApp
- dotnet restore
- dotnet run
-```
+Docker --> ECR
 
-A API ficará disponível em http://localhost:5000 (ou conforme configuração do ambiente).
+ArgoCD --> Kubernetes
 
-### Frontend
+---
 
-```bash
-cd dvn-workshop-apps/frontend/youtube-live-app
-npm install
-npm run dev
-```
+## ☁ Serviços AWS utilizados
 
-O frontend ficará disponível em http://localhost:3000.
+- VPC
+- Internet Gateway
+- NAT Gateway
+- Route Tables
+- Security Groups
+- IAM
+- DynamoDB
+- S3
+- ECR
+- EKS
 
-## Implantação
+---
 
-Os manifests Kubernetes estão em [dvn-workshop-kubernetes](dvn-workshop-kubernetes) e podem ser aplicados com:
+## 🛠 Tecnologias
 
-```bash
-kubectl apply -k dvn-workshop-kubernetes
-```
+Terraform
 
-## Documentação
+AWS
 
-As decisões arquiteturais do projeto estão registradas em [docs](docs).
+Docker
 
-## Próximo passo
+Kubernetes
 
-Este repositório pode ser usado como base para evoluir o projeto com:
+GitHub Actions
 
-- testes automatizados;
-- CI/CD mais robusto;
-- observabilidade;
-- ambientes separados para desenvolvimento, homologação e produção.
+ArgoCD
+
+Kustomize
+
+Git
+
+Linux
+
+Bash
+
+---
+
+## 📂 Estrutura do projeto
+
+terraform/
+
+modules/
+
+vpc/
+
+eks/
+
+backend/
+
+docker/
+
+kubernetes/
+
+argocd/
+
+github-actions/
+
+docs/
+
+README.md
+
+---
+
+## 🔄 Fluxo do Deploy
+
+1. Desenvolvedor realiza commit
+
+↓
+
+2. GitHub Actions inicia Pipeline
+
+↓
+
+3. Terraform valida código
+
+↓
+
+4. Terraform Plan
+
+↓
+
+5. Terraform Apply
+
+↓
+
+6. Docker Build
+
+↓
+
+7. Push ECR
+
+↓
+
+8. ArgoCD sincroniza
+
+↓
+
+9. Kubernetes atualiza aplicação
+
+---
+
+## 🔐 Segurança implementada
+
+- Backend remoto S3
+- State Lock DynamoDB
+- IAM Least Privilege
+- Containers Non-Root
+- Health Checks
+- Liveness Probe
+- Readiness Probe
+- Resource Limits
+- OIDC GitHub → AWS
+
+---
+
+## 💲 Estimativa de custos
+
+Serviço          Estimativa
+
+VPC              Free
+
+S3               baixo
+
+DynamoDB         baixo
+
+ECR              baixo
+
+EKS              maior custo
+
+---
+
+## 📸 Screenshots
+
+Terraform Apply
+
+AWS Console
+
+EKS
+
+Pods
+
+ArgoCD
+
+GitHub Actions
+
+---
+
+## 🚀 Como executar
+
+git clone ...
+
+terraform init
+
+terraform plan
+
+terraform apply
+
+docker build
+
+docker push
+
+kubectl apply
+
+---
+
+## 📈 Melhorias futuras
+
+Helm
+
+Prometheus
+
+Grafana
+
+Loki
+
+Ansible
+
+Crossplane
+
+Cluster Autoscaler
+
+---
+
+## 👨‍💻 Autor
+
+Marcelo Rocha
+
+LinkedIn
+
+GitHub
