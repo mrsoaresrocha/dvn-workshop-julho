@@ -229,6 +229,14 @@ Cluster Autoscaler
 
 ---
 
+# 🤖 AI Assisted DevOps
+
+Neste laboratório foram exploradas técnicas de utilização de Agentes de IA para auxiliar no provisionamento de infraestrutura, geração de código Terraform e automação de tarefas DevOps.
+
+A IA foi utilizada como aceleradora de produtividade, mantendo validação manual das decisões arquiteturais e boas práticas de segurança.
+
+---
+
 # 📚 Lições aprendidas
 
 Durante o desenvolvimento deste laboratório pude consolidar conhecimentos sobre:
