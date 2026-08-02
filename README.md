@@ -229,6 +229,21 @@ Cluster Autoscaler
 
 ---
 
+# 📚 Lições aprendidas
+
+Durante o desenvolvimento deste laboratório pude consolidar conhecimentos sobre:
+
+- Organização de módulos Terraform
+- Remote State
+- Locking de State
+- Arquitetura de Redes AWS
+- Construção de Dockerfiles otimizados
+- Pipeline CI/CD
+- Deploy GitOps
+- Integração GitHub Actions + AWS
+
+- ---
+
 ## 👨‍💻 Autor
 
 Marcelo Rocha
